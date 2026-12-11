@@ -51,6 +51,10 @@
 
     <UserControl.Styles>
 
+        <Style x:SetterTargetType="Panel" Selector="#PreviewPanel">
+            <Setter Property="Margin" Value="100" />
+        </Style>
+
         <Style x:SetterTargetType="Panel" Selector="#PreviewPanel.dark">
             <Setter Property="Background" Value="{StaticResource DarkCheckerboardBrush}" />
         </Style>
@@ -325,34 +329,30 @@
                           VerticalScrollBarVisibility="Visible">
 
                 <Panel Name="PreviewPanel"
-                       Margin="100"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        Classes.dark="{Binding !LightMode}"
                        Classes.light="{Binding LightMode}">
 
-                    <Interaction.Behaviors>
-                        <EventTriggerBehavior EventName="PointerWheelChanged">
-                            <InvokeCommandAction Command="{Binding MouseWheelCommand}" PassEventArgsToCommand="True" />
-                        </EventTriggerBehavior>
-                    </Interaction.Behaviors>
+                    <LayoutTransformControl>
+                        <LayoutTransformControl.LayoutTransform>
+                            <ScaleTransform Changed="OnScaleChanged" ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
+                        </LayoutTransformControl.LayoutTransform>
 
-                    <Image Name="Preview"
-                           RenderOptions.BitmapInterpolationMode="None"
-                           SizeChanged="OnImageSizeChanged"
-                           Source="{Binding Texture}">
-                        <Interaction.Behaviors>
-                            <EventTriggerBehavior EventName="PointerMoved">
-                                <InvokeCommandAction Command="{Binding MouseMoveCommand}" InputConverter="{x:Static views:Converters.MousePointConverter}" />
-                            </EventTriggerBehavior>
-                            <EventTriggerBehavior EventName="PointerExited">
-                                <InvokeCommandAction Command="{Binding MouseMoveCommand}" />
-                            </EventTriggerBehavior>
-                        </Interaction.Behaviors>
-                        <Image.RenderTransform>
-                            <ScaleTransform Changed="OnRenderScaleChanged" ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
-                        </Image.RenderTransform>
-                    </Image>
+                        <Image Name="Preview"
+                               RenderOptions.BitmapInterpolationMode="None"
+                               SizeChanged="OnImageSizeChanged"
+                               Source="{Binding Texture}">
+                            <Interaction.Behaviors>
+                                <EventTriggerBehavior EventName="PointerMoved">
+                                    <InvokeCommandAction Command="{Binding MouseMoveCommand}" InputConverter="{x:Static views:Converters.MousePointConverter}" />
+                                </EventTriggerBehavior>
+                                <EventTriggerBehavior EventName="PointerExited">
+                                    <InvokeCommandAction Command="{Binding MouseMoveCommand}" />
+                                </EventTriggerBehavior>
+                            </Interaction.Behaviors>
+                        </Image>
+                    </LayoutTransformControl>
 
                 </Panel>
 

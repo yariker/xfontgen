@@ -9,7 +9,6 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
@@ -277,17 +276,6 @@ public partial class MainViewModel : ObservableObject
 
         Tooltip = null;
         _hoverIndex = -1;
-    }
-
-    [RelayCommand]
-    protected void MouseWheel(PointerWheelEventArgs e)
-    {
-        if (e.KeyModifiers.HasFlag(KeyModifiers.Control) && e.Delta.Y != 0)
-        {
-            const double step = 0.5;
-            Scale = Math.Clamp(Scale + Math.Sign(e.Delta.Y) * step, step, 7);
-            e.Handled = true;
-        }
     }
 
     [RelayCommand]

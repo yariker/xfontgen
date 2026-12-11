@@ -6,6 +6,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -15,16 +17,20 @@ using Avalonia.Threading;
 using SkiaSharp;
 using XnaFontTextureGenerator.Model;
 using XnaFontTextureGenerator.Services;
+using XnaFontTextureGenerator.ViewModels;
 
 namespace XnaFontTextureGenerator.Views;
 
 public partial class MainView : UserControl, IFontTextureRenderer, IMessageBox
 {
+    private const double ScaleStep = 0.5;
+    private const double MaxScale = 7;
     private static readonly Vector RenderDpi = new(96.0, 96.0);
 
     public MainView()
     {
         InitializeComponent();
+        ScrollArea.AddHandler(PointerWheelChangedEvent, OnPointerWheelChanged, RoutingStrategies.Tunnel);
     }
 
     public void Show(string message)
@@ -338,27 +344,51 @@ public partial class MainView : UserControl, IFontTextureRenderer, IMessageBox
         if (double.IsNaN(Preview.Width) || Math.Abs(Preview.Width - width) > LayoutHelper.LayoutEpsilon)
         {
             Preview.Width = width;
+            PreviewPanel.ClearValue(MarginProperty);
 
             // Wait for layout pass.
             await Task.Yield();
 
             ScrollArea.Offset = new Vector(ScrollArea.ScrollBarMaximum.X / 2, ScrollArea.Offset.Y);
         }
-        
-        UpdateScaleMargin();
     }
 
-    private void OnRenderScaleChanged(object? sender, EventArgs e)
+    private void OnPointerWheelChanged(object? sender, PointerWheelEventArgs e)
     {
-        UpdateScaleMargin();
+        if (!e.KeyModifiers.HasFlag(KeyModifiers.Control) || e.Delta.Y == 0 ||
+            DataContext is not MainViewModel viewModel)
+        {
+            return;
+        }
+
+        e.Handled = true;
+
+        var scale = viewModel.Scale + Math.Sign(e.Delta.Y) * ScaleStep;
+        if (scale is < ScaleStep or > MaxScale)
+        {
+            return;
+        }
+
+        // Use the cursor as the zoom origin: grow the default margins (restored on scale change) just enough
+        // to scroll the scaled image into place, rounding like the layout does.
+        var dpi = LayoutHelper.GetLayoutScale(this);
+        var position = e.GetPosition(ScrollArea) - e.GetPosition(Preview) * scale;
+        var origin = new Point(LayoutHelper.RoundLayoutValue(position.X, dpi), LayoutHelper.RoundLayoutValue(position.Y, dpi));
+        var size = LayoutHelper.RoundLayoutSizeUp(Preview.Bounds.Size * scale, dpi, dpi);
+
+        viewModel.Scale = scale;
+        PreviewPanel.Margin = new Thickness(
+            Math.Max(PreviewPanel.Margin.Left, origin.X),
+            Math.Max(PreviewPanel.Margin.Top, origin.Y),
+            Math.Max(PreviewPanel.Margin.Right, ScrollArea.Viewport.Width - size.Width - origin.X),
+            Math.Max(PreviewPanel.Margin.Bottom, ScrollArea.Viewport.Height - size.Height - origin.Y));
+
+        ScrollArea.UpdateLayout();
+        ScrollArea.Offset += Preview.TranslatePoint(default, ScrollArea)!.Value - origin;
     }
 
-    private void UpdateScaleMargin()
+    private void OnScaleChanged(object? sender, EventArgs e)
     {
-        var scaleTransform = (ScaleTransform)Preview.RenderTransform!;
-        var size = Preview.Bounds.Size;
-
-        Preview.Margin = new Thickness(size.Width / 2 * (scaleTransform.ScaleX - 1) - 2,
-                                       size.Height / 2 * (scaleTransform.ScaleY - 1) - 2);
+        PreviewPanel.ClearValue(MarginProperty);
     }
 }
