@@ -20,7 +20,7 @@ The application supports the following platforms:
 * Linux: Debian 10+, Ubuntu 18.04+, Fedora 36+ (x64)
 * macOS 10.15 or later (x64)
 
-To run the application, the [.NET 8.0 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) must be installed.
+To run the application, the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) must be installed.
 
 ### Adding bitmap-font texture to your project
 

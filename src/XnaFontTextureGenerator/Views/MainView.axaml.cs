@@ -375,7 +375,7 @@ public partial class MainView : UserControl, IFontTextureRenderer, IMessageBox
         var dpi = LayoutHelper.GetLayoutScale(this);
         var position = e.GetPosition(ScrollArea) - e.GetPosition(Preview) * scale;
         var origin = new Point(LayoutHelper.RoundLayoutValue(position.X, dpi), LayoutHelper.RoundLayoutValue(position.Y, dpi));
-        var size = LayoutHelper.RoundLayoutSizeUp(Preview.Bounds.Size * scale, dpi, dpi);
+        var size = LayoutHelper.RoundLayoutSizeUp(Preview.Bounds.Size * scale, dpi);
 
         viewModel.Scale = scale;
         PreviewPanel.Margin = new Thickness(
