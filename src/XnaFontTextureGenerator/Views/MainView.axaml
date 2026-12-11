@@ -326,6 +326,9 @@
                           AllowAutoHide="False"
                           Background="{DynamicResource ThemeControlMidHighBrush}"
                           HorizontalScrollBarVisibility="Visible"
+                          PointerCaptureLost="OnScrollAreaPointerCaptureLost"
+                          PointerMoved="OnScrollAreaPointerMoved"
+                          PointerPressed="OnScrollAreaPointerPressed"
                           VerticalScrollBarVisibility="Visible">
 
                 <Panel Name="PreviewPanel"

@@ -26,6 +26,7 @@ public partial class MainView : UserControl, IFontTextureRenderer, IMessageBox
     private const double ScaleStep = 0.5;
     private const double MaxScale = 7;
     private static readonly Vector RenderDpi = new(96.0, 96.0);
+    private Point? _dragPosition;
 
     public MainView()
     {
@@ -390,5 +391,34 @@ public partial class MainView : UserControl, IFontTextureRenderer, IMessageBox
     private void OnScaleChanged(object? sender, EventArgs e)
     {
         PreviewPanel.ClearValue(MarginProperty);
+    }
+
+    private void OnScrollAreaPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(ScrollArea).Properties.IsMiddleButtonPressed)
+        {
+            return;
+        }
+
+        e.Pointer.Capture(ScrollArea);
+        e.Handled = true;
+
+        _dragPosition = e.GetPosition(ScrollArea);
+        ScrollArea.Cursor = new Cursor(StandardCursorType.SizeAll);
+    }
+
+    private void OnScrollAreaPointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (_dragPosition is Point dragPosition)
+        {
+            _dragPosition = e.GetPosition(ScrollArea);
+            ScrollArea.Offset += dragPosition - _dragPosition.Value;
+        }
+    }
+
+    private void OnScrollAreaPointerCaptureLost(object? sender, PointerCaptureLostEventArgs e)
+    {
+        _dragPosition = null;
+        ScrollArea.ClearValue(CursorProperty);
     }
 }
