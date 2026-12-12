@@ -1,0 +1,47 @@
+name: .NET Core Desktop
+
+on:
+  push:
+    branches: [ "master" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+        lfs: true
+    - name: Install .NET Core
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+    - name: Setup Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.15"
+    - name: Build & test
+      run: python build.py
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: build
+        path: |
+          build/*.tar.gz
+          build/*.zip
+        compression-level: 0
+        if-no-files-found: error
+    - name: Create draft release
+      if: github.ref_type == 'tag'
+      uses: softprops/action-gh-release@v3
+      with:
+        draft: true
+        files: |
+          build/*.tar.gz
+          build/*.zip

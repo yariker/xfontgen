@@ -103,7 +103,7 @@ def main() -> None:
         ])
 
         if profile.startswith("linux-"):
-            pack_tgz(out_dir, ROOT / "build" / f"xfontgen.{profile}.tgz", {"xfontgen"})
+            pack_tgz(out_dir, ROOT / "build" / f"xfontgen.{profile}.tar.gz", {"xfontgen"})
         elif profile.startswith("osx-"):
             app_bundle = next(out_dir.glob("*.app"))
             pack_zip(
