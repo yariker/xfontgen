@@ -17,8 +17,8 @@ and run `xfontgen`.
 
 The application supports the following platforms:
 * Windows 10 or later (x64)
-* Linux: Debian 10+, Ubuntu 18.04+, Fedora 36+ (x64)
-* macOS 10.15 or later (x64)
+* Linux: Debian 13+, Ubuntu 22.04+, Fedora 43+ (x64)
+* macOS 15 or later (x64, arm64)
 
 To run the application, the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) must be installed.
 
