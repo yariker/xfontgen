@@ -252,6 +252,9 @@ public partial class MainView : UserControl, IFontTextureRenderer, IMessageBox
             EdgeMode = metadata.Antialiased
                 ? EdgeMode.Antialias
                 : EdgeMode.Aliased,
+        });
+        canvas.PushTextOptions(new TextOptions
+        {
             TextRenderingMode = metadata.Antialiased
                 ? subpixel ? TextRenderingMode.SubpixelAntialias : TextRenderingMode.Antialias
                 : TextRenderingMode.Alias,

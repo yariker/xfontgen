@@ -51,15 +51,15 @@
 
     <UserControl.Styles>
 
-        <Style x:SetterTargetType="Panel" Selector="#PreviewPanel">
+        <Style Selector="Panel#PreviewPanel">
             <Setter Property="Margin" Value="100" />
         </Style>
 
-        <Style x:SetterTargetType="Panel" Selector="#PreviewPanel.dark">
+        <Style Selector="Panel#PreviewPanel.dark">
             <Setter Property="Background" Value="{StaticResource DarkCheckerboardBrush}" />
         </Style>
 
-        <Style x:SetterTargetType="Panel" Selector="#PreviewPanel.light">
+        <Style Selector="Panel#PreviewPanel.light">
             <Setter Property="Background" Value="{StaticResource LightCheckerboardBrush}" />
         </Style>
 
@@ -142,13 +142,13 @@
                 <TextBox Grid.Column="0"
                          Text="{Binding MinChar}"
                          ToolTip.Tip="Enter letter or character code, decimal or hex prefixed with 0x"
-                         UseFloatingWatermark="True"
-                         Watermark="Min char" />
+                         UseFloatingPlaceholder="True"
+                         PlaceholderText="Min char" />
                 <TextBox Grid.Column="2"
                          Text="{Binding MaxChar}"
                          ToolTip.Tip="Enter letter or character code, decimal or hex prefixed with 0x"
-                         UseFloatingWatermark="True"
-                         Watermark="Max char" />
+                         UseFloatingPlaceholder="True"
+                         PlaceholderText="Max char" />
             </Grid>
 
             <!--  Antialiasing  -->
@@ -290,15 +290,15 @@
                 <TextBox Name="TextureWidthTextBox"
                          Grid.Column="0"
                          Text="{Binding TextureWidth}"
-                         UseFloatingWatermark="True"
-                         Watermark="Texture width" />
+                         UseFloatingPlaceholder="True"
+                         PlaceholderText="Texture width" />
                 <TextBox Name="TextureHeightTextBox"
                          Grid.Column="2"
                          Foreground="Gray"
                          IsReadOnly="True"
                          Text="0"
-                         UseFloatingWatermark="True"
-                         Watermark="Texture height" />
+                         UseFloatingPlaceholder="True"
+                         PlaceholderText="Texture height" />
             </Grid>
 
             <!--  Import/export buttons  -->

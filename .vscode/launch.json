@@ -1,0 +1,11 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Avalonia: xfontgen",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/src/XnaFontTextureGenerator.Desktop/XnaFontTextureGenerator.Desktop.csproj"
+        }
+    ]
+}

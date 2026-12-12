@@ -182,7 +182,7 @@ public partial class MainViewModel : ObservableObject
             using (var bitmap = _renderer.Render(GenerateChars(), metadata, out _))
             {
                 await using var stream = await storageFile.OpenWriteAsync();
-                bitmap.Save(stream);
+                bitmap.Save(stream, PngBitmapEncoderOptions.Default);
             }
 
             // Append PNG metadata.
