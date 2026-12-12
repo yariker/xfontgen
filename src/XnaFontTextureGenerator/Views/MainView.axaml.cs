@@ -90,7 +90,7 @@ public partial class MainView : UserControl, IFontTextureRenderer, IMessageBox
         backgroundPaint.Color = SKColors.Transparent;
         backgroundPaint.BlendMode = SKBlendMode.Clear;
 
-        foreach (var glyph in glyphs.AsSpan())
+        foreach (var glyph in glyphs)
         {
             surface.Canvas.DrawRect(glyph.Rect.ToSKRect(), backgroundPaint);
         }
@@ -276,7 +276,7 @@ public partial class MainView : UserControl, IFontTextureRenderer, IMessageBox
         [SuppressMessage("ReSharper", "AccessToDisposedClosure")]
         void Draw()
         {
-            foreach (var glyph in glyphs.AsSpan())
+            foreach (var glyph in glyphs)
             {
                 if (!kinds.HasFlag(glyph.Kind))
                 {

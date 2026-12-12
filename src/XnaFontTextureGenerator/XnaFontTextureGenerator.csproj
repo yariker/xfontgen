@@ -15,9 +15,9 @@
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
     <PackageReference Include="Avalonia.Skia" Version="12.2.1" />
     <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.1" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
     <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.2.0" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.23" IncludeAssets="analyzers" />
     <PackageReference Include="Deadpikle.AvaloniaProgressRing" Version="0.11.0" />
     <PackageReference Include="System.Reactive" Version="7.0.0" />
     <PackageReference Include="TagLibSharp" Version="2.3.0" />

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
@@ -37,75 +38,6 @@ public partial class MainViewModel : ObservableObject
     private string[]? _chars;
     private Glyph[]? _glyphs;
 
-    [ObservableProperty]
-    private bool _lightMode;
-
-    [ObservableProperty]
-    private double _scale = 1;
-
-    [ObservableProperty]
-    private bool _rendering;
-
-    [ObservableProperty]
-    private string _fontName = null!;
-
-    [ObservableProperty]
-    private float _fontSize = TextureMetadata.DefaultFontSize;
-
-    [ObservableProperty]
-    private Color _foreground = Color.FromUInt32(TextureMetadata.DefaultForegroundColor);
-
-    [ObservableProperty]
-    private bool _antialiased = true;
-
-    [ObservableProperty]
-    private CombinedFontStyle _combinedFontStyle;
-
-    [ObservableProperty]
-    private string _minChar = "32";
-
-    [ObservableProperty]
-    private string _maxChar = "126";
-
-    [ObservableProperty]
-    private int _kerning = TextureMetadata.AutomaticKerning;
-
-    [ObservableProperty]
-    private int _leading;
-
-    [ObservableProperty]
-    private bool _shadowEnabled;
-
-    [ObservableProperty]
-    private float _shadowBlur = DropShadowMetadata.DefaultShadowBlur;
-    
-    [ObservableProperty]
-    private float _shadowOffsetX = DropShadowMetadata.DefaultShadowOffsetX;
-
-    [ObservableProperty]
-    private float _shadowOffsetY = DropShadowMetadata.DefaultShadowOffsetY;
-
-    [ObservableProperty]
-    private Color _shadowColor = Color.FromUInt32(DropShadowMetadata.DefaultShadowColor);
-
-    [ObservableProperty]
-    private bool _outlineEnabled;
-
-    [ObservableProperty]
-    private float _outlineWidth = StrokeMetadata.DefaultOutlineWidth;
-
-    [ObservableProperty]
-    private Color _outlineColor = Color.FromUInt32(StrokeMetadata.DefaultOutlineColor);
-
-    [ObservableProperty]
-    private int _textureWidth = 512;
-
-    [ObservableProperty]
-    private Bitmap? _texture;
-
-    [ObservableProperty]
-    private string? _tooltip;
-
 #if DEBUG
     public MainViewModel()
         : this(null!, null!, null!, null!)
@@ -127,8 +59,6 @@ public partial class MainViewModel : ObservableObject
             ArgumentNullException.ThrowIfNull(messageBox);
         }
 
-        _combinedFontStyle = CombinedFontStyle.Styles[0];
-
         _application = application;
         _storageProvider = storageProvider;
         _renderer = renderer;
@@ -140,10 +70,79 @@ public partial class MainViewModel : ObservableObject
                                     .Concat()
                                     .Subscribe();
 
-        FontNames = FontManager.Current.SystemFonts.Select(x => x.Name).ToArray();
+        FontNames = [.. FontManager.Current.SystemFonts.Select(x => x.Name)];
         FontName = FontManager.Current.DefaultFontFamily.Name;
         FontStyles = CombinedFontStyle.Styles;
     }
+
+    [ObservableProperty]
+    public partial bool LightMode { get; set; }
+
+    [ObservableProperty]
+    public partial double Scale { get; set; } = 1;
+
+    [ObservableProperty]
+    public partial bool Rendering { get; set; }
+
+    [ObservableProperty]
+    public partial string FontName { get; set; }
+
+    [ObservableProperty]
+    public partial float FontSize { get; set; } = TextureMetadata.DefaultFontSize;
+
+    [ObservableProperty]
+    public partial Color Foreground { get; set; } = Color.FromUInt32(TextureMetadata.DefaultForegroundColor);
+
+    [ObservableProperty]
+    public partial bool Antialiased { get; set; } = true;
+
+    [ObservableProperty]
+    public partial CombinedFontStyle CombinedFontStyle { get; set; } = CombinedFontStyle.Styles[0];
+
+    [ObservableProperty]
+    public partial string MinChar { get; set; } = "32";
+
+    [ObservableProperty]
+    public partial string MaxChar { get; set; } = "126";
+
+    [ObservableProperty]
+    public partial int Kerning { get; set; } = TextureMetadata.AutomaticKerning;
+
+    [ObservableProperty]
+    public partial int Leading { get; set; }
+
+    [ObservableProperty]
+    public partial bool ShadowEnabled { get; set; }
+
+    [ObservableProperty]
+    public partial float ShadowBlur { get; set; } = DropShadowMetadata.DefaultShadowBlur;
+
+    [ObservableProperty]
+    public partial float ShadowOffsetX { get; set; } = DropShadowMetadata.DefaultShadowOffsetX;
+
+    [ObservableProperty]
+    public partial float ShadowOffsetY { get; set; } = DropShadowMetadata.DefaultShadowOffsetY;
+
+    [ObservableProperty]
+    public partial Color ShadowColor { get; set; } = Color.FromUInt32(DropShadowMetadata.DefaultShadowColor);
+
+    [ObservableProperty]
+    public partial bool OutlineEnabled { get; set; }
+
+    [ObservableProperty]
+    public partial float OutlineWidth { get; set; } = StrokeMetadata.DefaultOutlineWidth;
+
+    [ObservableProperty]
+    public partial Color OutlineColor { get; set; } = Color.FromUInt32(StrokeMetadata.DefaultOutlineColor);
+
+    [ObservableProperty]
+    public partial int TextureWidth { get; set; } = 512;
+
+    [ObservableProperty]
+    public partial Bitmap? Texture { get; set; }
+
+    [ObservableProperty]
+    public partial string? Tooltip { get; set; }
 
     public IReadOnlyList<string> FontNames { get; }
 
