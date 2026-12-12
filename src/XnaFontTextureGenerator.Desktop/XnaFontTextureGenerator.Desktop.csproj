@@ -25,4 +25,11 @@
     <ProjectReference Include="..\XnaFontTextureGenerator\XnaFontTextureGenerator.csproj" />
   </ItemGroup>
 
+  <!-- Native packages (SkiaSharp, HarfBuzzSharp) ship their own PDBs, which DebugType=None doesn't cover. -->
+  <Target Name="ExcludePdbsFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+
 </Project>
